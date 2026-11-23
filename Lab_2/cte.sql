@@ -34,7 +34,11 @@ SELECT
     twl.groups_count,
     COALESCE(tg.avg_grade, 0.00) AS avg_grade,
     COALESCE(tg.fives_count, 0) AS fives_count,
-    COALESCE(tg.twos_count, 0) AS twos_count
+    COALESCE(tg.twos_count, 0) AS twos_count,
+    (
+        SELECT AVG(grade) 
+        FROM grade_book_record 
+    ) AS avg_grade_uni
 FROM teacher_work_load twl 
 LEFT JOIN teacher_grades tg ON twl.teacher_id = tg.teacher_id
 ORDER BY twl.total_credits DESC, tg.avg_grade DESC;
